@@ -15,7 +15,7 @@ export default async function LinkNet(){
 
   const noiseScale = uniform(.4)
   const noiseSpeed = uniform(.03)
-  const lifeSpeed = uniform(.1)
+  const lifeSpeed = uniform(.03)
 
   const PointCount = 4000
 
@@ -68,8 +68,9 @@ export default async function LinkNet(){
     const fade = smoothstep(0, .1, life).mul(smoothstep(1, .9, life))
 
     return vec4(
-              COL.mul(fade.add(.02).mul(.6)),
-              d)
+      hue(COL, life.mul(4))        
+      .mul(fade.add(.02).mul(.6)),
+      d)
   })()
 
 
@@ -145,7 +146,8 @@ export default async function LinkNet(){
 
       const p1Life = pointLifeBuffer.element(p1Ind)
       const p2Life = pointLifeBuffer.element(p2Ind)
-      const life = min(p1Life, p2Life)
+      // const life = min(p1Life, p2Life)
+      const life = p1Life
       linkLifeBuffer.element(linkId.mul(4).add(0)).assign(life)
       linkLifeBuffer.element(linkId.mul(4).add(1)).assign(life)
       linkLifeBuffer.element(linkId.mul(4).add(2)).assign(life)
@@ -213,13 +215,15 @@ export default async function LinkNet(){
     pointMat.blending = THREE.AdditiveBlending
 
     mat.colorNode = Fn(() => {
-      const col = hue(COL, 1.5).mul(2)
+      const life = lifeAttr.toVar()
+
+      const col = hue(COL, life.mul(4)).mul(2)
       return col
     })()
     mat.opacityNode = Fn(() => {
       const life = lifeAttr.toVar()
       // @ts-ignore
-      const fade = smoothstep(0, .1, life).mul(smoothstep(.5, .2, life))
+      const fade = smoothstep(0, .3, life).mul(smoothstep(1., .7, life))
       return fade
     })()
 

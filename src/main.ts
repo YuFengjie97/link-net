@@ -12,8 +12,8 @@ import LinkNet from './world/LinkNet'
   await initScene()
   camera.position.set(0,1,4)
 
-  const axesHelper = new THREE.AxesHelper(10)
-  scene.add(axesHelper)
+  // const axesHelper = new THREE.AxesHelper(10)
+  // scene.add(axesHelper)
 
   setLight()
   setEnv()
